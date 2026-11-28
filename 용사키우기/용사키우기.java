@@ -24,6 +24,7 @@ public class 용사키우기 {
 			while (true) {
 				System.out.println();
 				System.out.print("이제 뭘 해야될까?\n1. 토벌\n2. 상점\n3. 단련\n4. 인벤토리\n5. 프로필\n6. 포기\n>>");
+				sc.nextLine();
 				int main_choice = sc.nextInt();
 				switch(main_choice) {
 					case 1:hero.토벌();break;
@@ -66,7 +67,7 @@ public class 용사키우기 {
 		System.out.println("\n그리고 놓여있는 쪽지 한장.");
 		System.out.println("\n넘어가려면 아무거나 입력하고 엔터");
 		sc.next();
-		System.out.println("\n\"잘 먹고감 ㅋ\" -마왕");
+		System.out.println("\n\"잘 먹고감 ㅋ -마왕\"");
 		System.out.println("\n넘어가려면 아무거나 입력하고 엔터");
 		sc.next();
 		System.out.println("\n그렇게 용사는 모험을 시작하게 된다...");
