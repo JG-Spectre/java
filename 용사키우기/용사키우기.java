@@ -14,8 +14,17 @@ public class 용사키우기 {
 		String heroname;
 		System.out.println("용사의 이름은?");
 		heroname = sc.nextLine();
-		용사 hero = new 용사(heroname,100,0,10,5);
-		
+		int sethp = 100;
+		int setdef = 0;
+		int setatk = 8;
+		int setshd = 0;
+		while (true)
+		{
+			System.out.println("용사의 특성은?\n용기, 인내, ");
+			heroname = sc.nextLine();
+			break;
+		}
+		용사 hero = new 용사(heroname,100,0,8,0);
 //		try
 //		{
 			introduction(hero.이름반환());
