@@ -15,11 +15,12 @@ public class 용사 {
 	private int startshield;
 	private int attack;
 	private int defense;
+	private int intel;
 	private int stage;
 	private int coin;
 	private final List<아이템> inventory = new ArrayList<>();
 
-	public 용사(String name, int maxHp, int shield, int attack, int defense) {
+	public 용사(String name, int maxHp, int shield, int attack, int defense, int intel) {
 		this.name = name;
 		this.level = 1;
 		this.maxhp = maxHp;
@@ -27,6 +28,7 @@ public class 용사 {
 		this.shield = shield;
 		this.attack = attack;
 		this.defense = defense;
+		this.intel = intel;
 	}
 
 	public void 아이템추가(아이템 item) {
@@ -42,8 +44,8 @@ public class 용사 {
 	}
 
 	public void 상태출력() {
-		System.out.printf("[%s] Lv.%d HP:%d/%d SHIELD:%d ATK:%d DEF:%d %dG%n", name, level, hp, maxhp, startshield, attack,
-				defense,coin);
+		System.out.printf("[%s] Lv.%d HP:%d/%d SHIELD:%d ATK:%d DEF:%d INT:%d %dG%n", name, level, hp, maxhp, startshield, attack,
+				defense,intel,coin);
 	}
 
 	public String 이름반환() {
@@ -300,7 +302,7 @@ public class 용사 {
 		Scanner sc = new Scanner(System.in);
 		while (true) {
 			System.out.print("\n단련장이다. 어떤걸 단련해볼까? (잔액 : " + 코인반환()
-					+ "코인, 모든 단련은 100코인을 소모한다.)\n1. 체력 단련\n2. 공격력 단련\n3. 방어력 단련\n4. 뒤로\n>>");
+					+ "코인, 모든 단련은 100코인을 소모한다.)\n1. 체력 단련\n2. 공격력 단련\n3. 방어력 단련\n4. 공부\n5. 뒤로\n>>");
 			int choice = sc.nextInt();
 			switch (choice) {
 			case 1: {
@@ -333,6 +335,15 @@ public class 용사 {
 				break;
 			}
 			case 4: {
+				if (코인반환() >= 100) {
+					intel += 1;
+					coin -= 100;
+					System.out.println("지식 공부 완료\n지능이 1 증가했다.\n");
+				} else
+					System.out.println("단련하기엔 잔액이 부족하다.");
+				break;
+			}
+			case 5: {
 				System.out.println("단련장을 나왔다.");
 				return;
 			}
@@ -349,6 +360,15 @@ public class 용사 {
 	public void 프로필() {
 		System.out.println("\n이게 나다.");
 		상태출력();
+	}
+	
+	public boolean 포기() {
+		Scanner sc = new Scanner(System.in);
+		System.out.println("세계에 파멸을 불러올 자의 용서하시겠습니까? ( 포기하려면 \"포기\" 입력 )");
+		String surrender = sc.nextLine();
+		if (surrender.matches("포기")) return true;
+		System.out.println("그래. 이런 녀석을 왜 용서해야되는거지?");
+		return false;
 	}
 
 	public int getLevel() {

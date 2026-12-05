@@ -18,13 +18,45 @@ public class 용사키우기 {
 		int setdef = 0;
 		int setatk = 8;
 		int setshd = 0;
+		int setint = 4;
 		while (true)
 		{
-			System.out.println("용사의 특성은?\n용기, 인내, ");
-			heroname = sc.nextLine();
+			String heropos = null;
+			System.out.println("용사의 가능성은?\n( 포용, 용맹, 인내, 대비, 지식 )");
+			heropos = sc.nextLine();
+			switch(heropos)
+			{
+				case "포용":{
+					sethp += 30;
+					setdef += 2;
+					break;
+				}
+				case "용맹":{
+					setatk += 4;
+					break;
+				}
+				case "인내":{
+					setdef += 8;
+					setshd += 1;
+					break;
+				}
+				case "대비":{
+					setshd += 20;
+					setdef += 1;
+					break;
+				}
+				case "지식":{
+					setatk += 2;
+					setint += 16;
+					break;
+				}
+				default:{
+					continue;
+				}
+			}
 			break;
 		}
-		용사 hero = new 용사(heroname,100,0,8,0);
+		용사 hero = new 용사(heroname,sethp,setshd,setatk,setdef,setint);
 //		try
 //		{
 			introduction(hero.이름반환());
@@ -41,12 +73,9 @@ public class 용사키우기 {
 					case 3:hero.단련();break;
 					case 4:hero.인벤토리();break;
 					case 5:hero.프로필();break;
-					case 6: {
-						System.out.println("세계에 파멸을 불러올 자의 용서하시겠습니까? ( 포기하려면 \"포기\" 입력 )");
-						String surrender = sc.nextLine();
-						if (surrender.matches("포기")) return;
-						System.out.println("그래. 이런 녀석을 왜 용서해야되는거지?"); break;
-					}
+					case 6:boolean surren = hero.포기();
+					if (surren) return;
+					break;
 				}
 			}
 		
