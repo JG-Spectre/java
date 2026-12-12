@@ -255,7 +255,7 @@ public class 용사 {
 		shopitems.put(아이템아이디.BIG_HEALTH_POTION.toString(), new 소모품아이템(아이템아이디.BIG_HEALTH_POTION, 200, 1000));
 		shopitems.put(아이템아이디.HUGE_HEALTH_POTION.toString(), new 소모품아이템(아이템아이디.HUGE_HEALTH_POTION, 9999, 5000));
 
-		System.out.println("\n상점이다. 어떤걸 구매해볼까? ( 잔액 : " + 코인반환() + "코인 )");
+		System.out.println("\n이 마을 상점이다. 어떤걸 구매해볼까? ( 잔액 : " + 코인반환() + "코인 )");
 		this.coin += 20000;
 		아이템아이디 목록;
 		Scanner sc = new Scanner(System.in);
@@ -271,28 +271,28 @@ public class 용사 {
 			if (buying.matches("나가기"))
 				break;
 			if (!shopitems.containsKey(buying)) {
-				System.out.println("존재하는 상품이 아닙니다.\n");
+				System.out.println("이런 건 팔지 않아.\n");
 				continue;
 			}
 			아이템 item = shopitems.get(buying);
 			if (this.coin >= item.value) {
 				System.out.println(
-						item.이름반환() + " 아이템을 " + item.value + "코인에 구매하시겠습니까?(y/n) ( 내 잔액 : " + this.coin + "코인 )");
+						item.이름반환() + " 아이템을 " + item.value + "코인에 살까?(y/n) ( 내 잔액 : " + this.coin + "코인 )");
 				while (true) {
 					String confirm = sc.nextLine();
 					if (confirm.matches("y")) {
 						아이템추가(item);
 						this.coin -= item.value;
-						System.out.println(item.이름반환() + " 아이템을 구매했습니다!\n");
+						System.out.println(item.이름반환() + " 아이템을 구매했다.\n");
 						break;
 					} else if (confirm.matches("n")) {
-						System.out.println("구매를 취소했습니다.\n");
+						System.out.println("역시 아닌것 같아.\n");
 						break;
 					} else
-						System.out.println("유효한 값이 아닙니다.\n");
+						System.out.println("좀만 더 고민을 해봐야겠어.\n");
 				}
 			} else
-				System.out.println("잔액이 부족합니다. ( 내 잔액 : " + this.coin + "코인, 상품 가격 : " + item.value + "코인 )\n");
+				System.out.println("돈이 없어. ( 내 잔액 : " + this.coin + "코인, 상품 가격 : " + item.value + "코인 )\n");
 		}
 
 //		목록.표시이름반환();
@@ -301,7 +301,7 @@ public class 용사 {
 	public void 단련() {
 		Scanner sc = new Scanner(System.in);
 		while (true) {
-			System.out.print("\n단련장이다. 어떤걸 단련해볼까? (잔액 : " + 코인반환()
+			System.out.print("\n이 마을 단련장이다. 어떤걸 단련해볼까? (잔액 : " + 코인반환()
 					+ "코인, 모든 단련은 100코인을 소모한다.)\n1. 체력 단련\n2. 공격력 단련\n3. 방어력 단련\n4. 공부\n5. 뒤로\n>>");
 			int choice = sc.nextInt();
 			switch (choice) {
@@ -352,6 +352,7 @@ public class 용사 {
 	}
 
 	public void 인벤토리() {
+		System.out.println("내가 뭘 가지고 있지?");
 		System.out.println(인벤토리반환());
 		// 아이템 사용 및 착용 여부
 
