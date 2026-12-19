@@ -75,7 +75,7 @@ public class 용사키우기 {
 					case 5:hero.프로필();break;
 					case 6:boolean surren = hero.포기();
 					if (surren) return;
-					System.out.println("내 푸딩을 훔쳐먹은 놈은 이 마을에 큰 위협이 될거야.");
+					System.out.println("내 푸딩을 훔쳐먹은 녀석은 이 마을에 큰 위협이 될거야.");
 					break;
 				}
 			}
@@ -95,8 +95,8 @@ public class 용사키우기 {
 	void introduction(String heroname)
 	{
 		Scanner sc = new Scanner(System.in);
-		System.out.println("때는 마계가 지구와 공존하던 시절.");
-		System.out.println("이 마을의 일반 시민 "+heroname+".");
+		System.out.println("\n때는 마계가 지구와 공존하던 시절.");
+		System.out.println("이 마을의 용사 "+heroname+".");
 		System.out.println("\n넘어가려면 아무거나 입력하고 엔터");
 		sc.next();
 		System.out.println("\n배가 고파서 전에 사둔 푸딩을 먹으려 하는데...");
